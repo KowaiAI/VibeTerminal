@@ -1,0 +1,294 @@
+/* VibeTerminal Nord Theme
+
+   Arctic, north-bluish color palette inspired by Arctic ecosystems.
+   https://www.nordtheme.com/
+
+   Palette:
+   - Nord 0-3: Polar Night (dark background)
+   - Nord 4-6: Snow Storm (light foreground)
+   - Nord 7-10: Frost (cool accents)
+   - Nord 11-15: Aurora (colorful highlights)
+*/
+
+/* Color Variables */
+$nord0: #2e3440;
+$nord1: #3b4252;
+$nord2: #434c5e;
+$nord3: #4c566a;
+
+$nord4: #d8dee9;
+$nord5: #e5e9f0;
+$nord6: #eceff4;
+
+$nord7: #8fbcbb;
+$nord8: #88c0d0;
+$nord9: #81a1c1;
+$nord10: #5e81ac;
+
+$nord11: #bf616a;
+$nord12: #d08770;
+$nord13: #ebcb8b;
+$nord14: #a3be8c;
+$nord15: #b48ead;
+
+/* Root */
+Screen {
+    background: $nord0;
+    color: $nord6;
+}
+
+/* Terminal Widget */
+TerminalWidget {
+    background: $nord0;
+    color: $nord6;
+    border: solid $nord8;
+}
+
+/* Help Sidebar */
+HelpSidebar {
+    background: $nord1;
+    color: $nord6;
+    border-left: solid $nord8;
+    width: 30;
+}
+
+HelpSidebar > Static {
+    padding: 1 2;
+    color: $nord6;
+}
+
+/* Buttons */
+Button {
+    background: $nord9;
+    color: $nord6;
+    border: solid $nord8;
+}
+
+Button:hover {
+    background: $nord8;
+    color: $nord0;
+    text-style: bold;
+}
+
+Button:focus {
+    border: double $nord7;
+    background: $nord8;
+}
+
+/* Input Fields */
+Input {
+    background: $nord2;
+    color: $nord6;
+    border: solid $nord3;
+}
+
+Input:focus {
+    border: solid $nord8;
+    background: $nord3;
+    color: $nord8;
+}
+
+/* Labels */
+Label {
+    color: $nord6;
+}
+
+Label.error {
+    color: $nord11;
+}
+
+Label.warning {
+    color: $nord13;
+}
+
+Label.success {
+    color: $nord14;
+}
+
+Label.info {
+    color: $nord8;
+}
+
+/* Text Widgets */
+Static {
+    color: $nord6;
+}
+
+/* Status Bar */
+StatusBar {
+    background: $nord1;
+    color: $nord6;
+    dock: bottom;
+    height: 1;
+}
+
+/* Notifications */
+.notification {
+    background: $nord1;
+    color: $nord6;
+    border: solid $nord9;
+}
+
+.notification.error {
+    color: $nord11;
+    border: solid $nord11;
+}
+
+.notification.warning {
+    color: $nord13;
+    border: solid $nord13;
+}
+
+.notification.success {
+    color: $nord14;
+    border: solid $nord14;
+}
+
+.notification.info {
+    color: $nord8;
+    border: solid $nord8;
+}
+
+/* Color Picker */
+ColorPicker {
+    border: solid $nord8;
+    background: $nord0;
+}
+
+ColorGrid {
+    background: $nord1;
+    color: $nord6;
+    border: solid $nord3;
+}
+
+ColorPreview {
+    background: $nord2;
+    color: $nord6;
+    border: solid $nord8;
+}
+
+ColorInputPanel {
+    background: $nord1;
+    color: $nord6;
+}
+
+/* Settings */
+SettingsPanel {
+    background: $nord0;
+    color: $nord6;
+}
+
+SettingsTab {
+    background: $nord1;
+    color: $nord6;
+}
+
+Checkbox {
+    color: $nord6;
+}
+
+Checkbox:focus {
+    color: $nord14;
+}
+
+RadioButton {
+    color: $nord6;
+}
+
+RadioButton:focus {
+    color: $nord14;
+}
+
+Select {
+    background: $nord2;
+    color: $nord6;
+    border: solid $nord3;
+}
+
+Select:hover {
+    background: $nord3;
+    border: solid $nord8;
+    color: $nord8;
+}
+
+Slider {
+    color: $nord7;
+}
+
+/* Scrollbars */
+ScrollBar {
+    background: $nord0;
+    color: $nord9;
+}
+
+ScrollBar:hover {
+    background: $nord1;
+    color: $nord8;
+}
+
+/* Tabs */
+Tabs {
+    background: $nord1;
+    color: $nord6;
+}
+
+TabPane {
+    background: $nord0;
+    color: $nord6;
+}
+
+TabPane:focus {
+    border: solid $nord8;
+}
+
+/* Table */
+DataTable {
+    background: $nord0;
+    color: $nord6;
+}
+
+DataTable:focus {
+    border: solid $nord8;
+}
+
+DataTable > .row--cursor {
+    background: $nord1;
+    color: $nord8;
+}
+
+/* Tree */
+Tree {
+    background: $nord0;
+    color: $nord6;
+}
+
+Tree:focus {
+    border: solid $nord8;
+}
+
+/* Links and highlights */
+.link {
+    color: $nord8;
+    text-style: underline;
+}
+
+.link:hover {
+    color: $nord7;
+    text-style: bold;
+}
+
+.highlight {
+    background: $nord1;
+    color: $nord13;
+}
+
+/* Code/Pre */
+Code {
+    color: $nord14;
+    background: $nord1;
+}
+
+Pre {
+    color: $nord6;
+    background: $nord1;
+}

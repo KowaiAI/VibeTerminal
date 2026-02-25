@@ -1,0 +1,2 @@
+[console_scripts]
+vibeterminal = vibeterminal.__main__:run

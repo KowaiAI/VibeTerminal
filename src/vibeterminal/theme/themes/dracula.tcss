@@ -1,0 +1,274 @@
+/* VibeTerminal Dracula Theme
+
+   Dark theme inspired by the popular Dracula color scheme.
+   https://draculatheme.com/
+
+   Colors:
+   - Background: #282a36
+   - Current line: #44475a
+   - Selection: #44475a
+   - Foreground: #f8f8f2
+   - Comment: #6272a4
+   - Cyan: #8be9fd
+   - Green: #50fa7b
+   - Orange: #ffb86c
+   - Pink: #ff79c6
+   - Purple: #bd93f9
+   - Red: #ff5555
+   - Yellow: #f1fa8c
+*/
+
+/* Color Variables */
+$background: #282a36;
+$background-light: #44475a;
+$foreground: #f8f8f2;
+$comment: #6272a4;
+$red: #ff5555;
+$orange: #ffb86c;
+$yellow: #f1fa8c;
+$green: #50fa7b;
+$cyan: #8be9fd;
+$pink: #ff79c6;
+$purple: #bd93f9;
+
+/* Root */
+Screen {
+    background: $background;
+    color: $foreground;
+}
+
+/* Terminal Widget */
+TerminalWidget {
+    background: $background;
+    color: $foreground;
+    border: solid $purple;
+}
+
+/* Help Sidebar */
+HelpSidebar {
+    background: $background-light;
+    color: $foreground;
+    border-left: solid $purple;
+    width: 30;
+}
+
+HelpSidebar > Static {
+    padding: 1 2;
+}
+
+/* Buttons */
+Button {
+    background: $purple;
+    color: $foreground;
+    border: solid $cyan;
+}
+
+Button:hover {
+    background: $pink;
+    text-style: bold;
+}
+
+Button:focus {
+    border: double $green;
+}
+
+/* Input Fields */
+Input {
+    background: $background-light;
+    color: $foreground;
+    border: solid $comment;
+}
+
+Input:focus {
+    border: solid $cyan;
+    background: #44475a;
+    color: $cyan;
+}
+
+/* Labels */
+Label {
+    color: $foreground;
+}
+
+Label.error {
+    color: $red;
+}
+
+Label.warning {
+    color: $orange;
+}
+
+Label.success {
+    color: $green;
+}
+
+Label.info {
+    color: $cyan;
+}
+
+/* Text Widgets */
+Static {
+    color: $foreground;
+}
+
+/* Status Bar */
+StatusBar {
+    background: $background-light;
+    color: $foreground;
+    dock: bottom;
+    height: 1;
+}
+
+/* Notifications */
+.notification {
+    background: $background-light;
+    color: $foreground;
+    border: solid $purple;
+}
+
+.notification.error {
+    color: $red;
+    border: solid $red;
+}
+
+.notification.warning {
+    color: $orange;
+    border: solid $orange;
+}
+
+.notification.success {
+    color: $green;
+    border: solid $green;
+}
+
+.notification.info {
+    color: $cyan;
+    border: solid $cyan;
+}
+
+/* Color Picker */
+ColorPicker {
+    border: solid $purple;
+    background: $background;
+}
+
+ColorGrid {
+    background: $background-light;
+    color: $foreground;
+    border: solid $comment;
+}
+
+ColorPreview {
+    background: $background-light;
+    color: $foreground;
+    border: solid $cyan;
+}
+
+ColorInputPanel {
+    background: $background-light;
+    color: $foreground;
+}
+
+/* Settings */
+SettingsPanel {
+    background: $background;
+    color: $foreground;
+}
+
+SettingsTab {
+    background: $background-light;
+    color: $foreground;
+}
+
+Checkbox {
+    color: $foreground;
+}
+
+Checkbox:focus {
+    color: $green;
+}
+
+RadioButton {
+    color: $foreground;
+}
+
+RadioButton:focus {
+    color: $green;
+}
+
+Select {
+    background: $background-light;
+    color: $foreground;
+    border: solid $comment;
+}
+
+Select:hover {
+    background: #44475a;
+    border: solid $cyan;
+    color: $cyan;
+}
+
+Slider {
+    color: $green;
+}
+
+/* Scrollbars */
+ScrollBar {
+    background: $background;
+    color: $purple;
+}
+
+ScrollBar:hover {
+    background: $background-light;
+    color: $cyan;
+}
+
+/* Tabs */
+Tabs {
+    background: $background-light;
+    color: $foreground;
+}
+
+TabPane {
+    background: $background;
+    color: $foreground;
+}
+
+/* Table */
+DataTable {
+    background: $background;
+    color: $foreground;
+}
+
+DataTable:focus {
+    border: solid $cyan;
+}
+
+DataTable > .row--cursor {
+    background: $background-light;
+}
+
+/* Tree */
+Tree {
+    background: $background;
+    color: $foreground;
+}
+
+Tree:focus {
+    border: solid $cyan;
+}
+
+/* Links and highlights */
+.link {
+    color: $cyan;
+    text-style: underline;
+}
+
+.link:hover {
+    color: $pink;
+}
+
+.highlight {
+    background: $background-light;
+    color: $yellow;
+}

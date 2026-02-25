@@ -1,0 +1,13 @@
+textual>=0.60.0
+pyte>=0.8.1
+ptyprocess>=0.7.0
+rich>=13.0.0
+
+[dev]
+pytest>=7.4
+pytest-asyncio>=0.23
+pytest-cov>=4.1
+textual[dev]>=0.60.0
+black>=23.0
+ruff>=0.1
+mypy>=1.5

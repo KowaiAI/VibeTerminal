@@ -1,0 +1,31 @@
+Metadata-Version: 2.4
+Name: vibeterminal
+Version: 0.1.0
+Summary: A beginner-friendly TUI terminal emulator with embedded bash shell and context-aware help
+Author-email: VibeTerminal Contributors <hello@vibeterminal.dev>
+License: MIT
+Keywords: terminal,tui,textual,bash,educational
+Classifier: Development Status :: 3 - Alpha
+Classifier: Environment :: Console
+Classifier: Intended Audience :: Education
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: POSIX :: Linux
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Topic :: System :: Shells
+Classifier: Topic :: System :: Terminal
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: textual>=0.60.0
+Requires-Dist: pyte>=0.8.1
+Requires-Dist: ptyprocess>=0.7.0
+Requires-Dist: rich>=13.0.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.4; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.23; extra == "dev"
+Requires-Dist: pytest-cov>=4.1; extra == "dev"
+Requires-Dist: textual[dev]>=0.60.0; extra == "dev"
+Requires-Dist: black>=23.0; extra == "dev"
+Requires-Dist: ruff>=0.1; extra == "dev"
+Requires-Dist: mypy>=1.5; extra == "dev"

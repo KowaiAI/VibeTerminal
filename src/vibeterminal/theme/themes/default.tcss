@@ -1,0 +1,239 @@
+/* VibeTerminal Default Theme
+
+   A clean, professional theme with balanced colors optimized for
+   terminal output readability.
+*/
+
+/* Color Variables */
+$primary: blue;
+$primary-lighten-1: $accent;
+$primary-lighten-2: cyan;
+$primary-lighten-3: lightblue;
+
+$secondary: purple;
+$secondary-lighten-1: magenta;
+
+$accent: cyan;
+$accent-lighten-1: lightcyan;
+
+$background: $surface;
+$background-lighten-1: $boost;
+
+$text: white;
+$text-lighten-1: lightgray;
+$text-muted: gray;
+
+$panel-bg: $boost;
+$panel-bg-dark: $surface;
+
+$border: cyan;
+$border-muted: gray;
+
+$success: green;
+$warning: yellow;
+$error: red;
+$info: blue;
+
+/* Root */
+Screen {
+    background: $background;
+    color: $text;
+}
+
+/* Terminal Widget */
+TerminalWidget {
+    background: $background;
+    color: $text;
+    border: solid $border;
+}
+
+/* Help Sidebar */
+HelpSidebar {
+    background: $panel-bg;
+    color: $text;
+    border-left: solid $border;
+    width: 30;
+}
+
+HelpSidebar > Static {
+    padding: 1 2;
+}
+
+/* Buttons */
+Button {
+    background: $primary-lighten-1;
+    color: $text;
+    border: solid $border;
+}
+
+Button:hover {
+    background: $primary-lighten-3;
+    text-style: bold;
+}
+
+Button:focus {
+    border: double $accent;
+}
+
+/* Input Fields */
+Input {
+    background: $panel-bg-dark;
+    color: $text;
+    border: solid $border-muted;
+}
+
+Input:focus {
+    border: solid $accent;
+    background: $panel-bg;
+}
+
+/* Labels */
+Label {
+    color: $text;
+}
+
+/* Text Widgets */
+Static {
+    color: $text;
+}
+
+/* Status Bar */
+StatusBar {
+    background: $panel-bg;
+    color: $text;
+    dock: bottom;
+    height: 1;
+}
+
+/* Notifications */
+.notification {
+    background: $panel-bg;
+    color: $text;
+    border: solid $border;
+}
+
+.notification.error {
+    color: $error;
+    border: solid $error;
+}
+
+.notification.warning {
+    color: $warning;
+    border: solid $warning;
+}
+
+.notification.success {
+    color: $success;
+    border: solid $success;
+}
+
+.notification.info {
+    color: $info;
+    border: solid $info;
+}
+
+/* Color Picker */
+ColorPicker {
+    border: solid $accent;
+    background: $background;
+}
+
+ColorGrid {
+    background: $panel-bg-dark;
+    color: $text;
+    border: solid $border-muted;
+}
+
+ColorPreview {
+    background: $panel-bg;
+    color: $text;
+    border: solid $border-muted;
+}
+
+ColorInputPanel {
+    background: $panel-bg;
+    color: $text;
+}
+
+/* Settings */
+SettingsPanel {
+    background: $background;
+    color: $text;
+}
+
+SettingsTab {
+    background: $panel-bg;
+    color: $text;
+}
+
+Checkbox {
+    color: $text;
+}
+
+Checkbox:focus {
+    color: $accent;
+}
+
+RadioButton {
+    color: $text;
+}
+
+RadioButton:focus {
+    color: $accent;
+}
+
+Select {
+    background: $panel-bg-dark;
+    color: $text;
+    border: solid $border-muted;
+}
+
+Select:hover {
+    background: $panel-bg;
+    border: solid $border;
+}
+
+Slider {
+    color: $accent;
+}
+
+/* Scrollbars */
+ScrollBar {
+    background: $panel-bg-dark;
+    color: $primary;
+}
+
+ScrollBar:hover {
+    background: $panel-bg;
+}
+
+/* Tabs */
+Tabs {
+    background: $panel-bg;
+    color: $text;
+}
+
+TabPane {
+    background: $background;
+    color: $text;
+}
+
+/* Table */
+DataTable {
+    background: $background;
+    color: $text;
+}
+
+DataTable:focus {
+    border: solid $accent;
+}
+
+/* Tree */
+Tree {
+    background: $background;
+    color: $text;
+}
+
+Tree:focus {
+    border: solid $accent;
+}
