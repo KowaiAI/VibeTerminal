@@ -1,0 +1,41 @@
+name: Coverage Badge
+
+on:
+  workflow_run:
+    workflows: ["Tests & Quality"]
+    types: [completed]
+    branches: [main]
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]" coverage-badge
+
+      - name: Generate coverage report
+        run: |
+          pytest tests/ --cov=src/vibeterminal --cov-report=term --cov-report=xml
+
+      - name: Create coverage badge
+        run: |
+          coverage-badge -o coverage.svg -f
+
+      - name: Upload badge
+        uses: actions/upload-artifact@v3
+        with:
+          name: coverage-badge
+          path: coverage.svg
