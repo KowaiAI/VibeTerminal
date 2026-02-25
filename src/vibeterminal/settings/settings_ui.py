@@ -11,8 +11,10 @@ The SettingsPanel uses Textual's Tab widget system with reactive updates
 that post SettingsChanged messages for live, immediate UI updates.
 """
 
-from typing import Any, Literal
-from dataclasses import dataclass
+import logging
+from typing import Any
+
+logger = logging.getLogger(__name__)
 
 from rich.text import Text
 from textual.app import ComposeResult
@@ -37,7 +39,6 @@ from textual.widgets import (
 from .settings_manager import SettingsManager
 
 
-@dataclass
 class SettingsChanged(Message):
     """Message posted when a setting changes.
 
@@ -50,9 +51,18 @@ class SettingsChanged(Message):
         new_value: The new value after the change
     """
 
-    key: str
-    old_value: Any
-    new_value: Any
+    def __init__(self, key: str, old_value: Any, new_value: Any) -> None:
+        """Initialize SettingsChanged message.
+
+        Args:
+            key: The setting key in dot notation
+            old_value: The previous value
+            new_value: The new value
+        """
+        super().__init__()
+        self.key = key
+        self.old_value = old_value
+        self.new_value = new_value
 
 
 class UISettingsTab(Static):
@@ -948,7 +958,7 @@ class SettingsPanel(Screen):
             new_value: The new value for the setting
         """
         # Retrieve the old value from the settings manager
-        settings = SettingsManager.get_current()
+        settings = self.app.settings.settings
         parts = key.split(".")
 
         # Navigate to the nested value
@@ -963,10 +973,10 @@ class SettingsPanel(Screen):
 
         # Persist the change to disk
         try:
-            SettingsManager.update({key: new_value})
+            self.app.settings.update(key, new_value)
         except Exception as e:
             # Log error but continue to post message for UI update
-            pass
+            logger.error(f"Failed to update setting {key}: {e}")
 
         # Post the message to notify the application
         message = SettingsChanged(key=key, old_value=old_value, new_value=new_value)
