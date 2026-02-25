@@ -54,23 +54,7 @@ class PtyManager:
     def start(
         self, shell: str = "/bin/bash", rows: int = 24, cols: int = 80
     ) -> None:
-        """Start a new PTY process with the specified shell.
-
-        Thread-safe: Uses _state_lock to prevent concurrent start operations.
-
-        Args:
-            shell: Path to the shell executable (default: /bin/bash).
-            rows: Initial number of terminal rows (default: 24).
-            cols: Initial number of terminal columns (default: 80).
-
-        Raises:
-            PtyProcessError: If the PTY process fails to start.
-            PtyProcessError: If already running.
-
-        Example:
-            >>> manager = PtyManager()
-            >>> manager.start(shell="/bin/bash", rows=24, cols=80)
-        """
+        """Start a new PTY process with the specified shell."""
         with self._state_lock:
             if self._is_running:
                 raise PtyProcessError("PTY is already running. Stop it first.")

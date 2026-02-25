@@ -80,21 +80,24 @@ def sanitize_env(
     prefix_allowlist: Set[str] = None,
 ) -> Dict[str, str]:
     """Sanitize environment variables by keeping only allowlisted ones.
-
-    Uses an allowlist approach where only known-safe variables are included.
-    This prevents leaking secrets to child processes.
-
+    
+    This function uses an allowlist approach to filter environment variables,
+    ensuring that only known-safe variables are included in the output. It checks
+    both exact matches against the allowlist and prefixes from the
+    prefix_allowlist. Additionally, it guarantees that the TERM variable is
+    included for terminal compatibility, even if it is not part of the allowlisted
+    variables.
+    
     Args:
-        env: The environment dictionary to sanitize (usually os.environ).
-        allowlist: Set of environment variable names to allow.
-                   Defaults to DEFAULT_ALLOWLIST if not provided.
-        prefix_allowlist: Set of prefixes for variables to allow
-                         (e.g., "LC_*", "XDG_*").
-                         Defaults to PREFIX_ALLOWLIST if not provided.
-
+        env (Dict[str, str]): The environment dictionary to sanitize (usually os.environ).
+        allowlist (Set[str]?): Set of environment variable names to allow. Defaults to DEFAULT_ALLOWLIST if
+            not provided.
+        prefix_allowlist (Set[str]?): Set of prefixes for variables to allow (e.g., "LC_*", "XDG_*"). Defaults to
+            PREFIX_ALLOWLIST if not provided.
+    
     Returns:
-        A new dictionary containing only the allowlisted variables.
-        Always includes TERM variable for terminal compatibility.
+        Dict[str, str]: A new dictionary containing only the allowlisted variables, including the TERM
+            variable for terminal compatibility.
     """
     if allowlist is None:
         allowlist = DEFAULT_ALLOWLIST
@@ -128,15 +131,12 @@ def sanitize_env(
 
 def get_sanitized_env(pass_all_env: bool = False) -> Dict[str, str]:
     """Get a sanitized copy of the current environment.
-
-    This is a convenience function that sanitizes os.environ.
-
+    
     Args:
-        pass_all_env: If True, pass the entire environment through (unsafe).
-                     Use only if explicitly requested by the user in settings.
-
+        pass_all_env (bool): If True, pass the entire environment through (unsafe).
+    
     Returns:
-        A sanitized environment dictionary safe to pass to subprocess.
+        Dict[str, str]: A sanitized environment dictionary safe to pass to subprocess.
     """
     if pass_all_env:
         # User explicitly requested full environment passthrough
