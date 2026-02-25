@@ -222,14 +222,15 @@ class PtyManager:
         Returns:
             True if running, False otherwise.
         """
-        if not self._is_running or self._process is None:
-            return False
+        with self._state_lock:
+            if not self._is_running or self._process is None:
+                return False
 
-        try:
-            return self._process.isalive()
-        except Exception:
-            self._is_running = False
-            return False
+            try:
+                return self._process.isalive()
+            except Exception:
+                self._is_running = False
+                return False
 
     def __del__(self) -> None:
         """Cleanup: ensure PTY is stopped on garbage collection."""
