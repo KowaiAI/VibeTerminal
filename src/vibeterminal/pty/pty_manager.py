@@ -11,6 +11,8 @@ from typing import Optional
 
 import ptyprocess
 
+from vibeterminal.utils.env_sanitizer import get_sanitized_env
+
 
 class PtyProcessError(Exception):
     """Base exception for PTY process errors."""
@@ -74,10 +76,15 @@ class PtyManager:
                 raise PtyProcessError("PTY is already running. Stop it first.")
 
             try:
-                # Spawn PTY process with xterm-256color TERM for color support
+                # Get sanitized environment (filters out sensitive variables)
+                # and ensure TERM is set for color support
+                env = get_sanitized_env()
+                env["TERM"] = "xterm-256color"
+
+                # Spawn PTY process with sanitized environment
                 self._process = ptyprocess.PtyProcessUnicode.spawn(
                     [shell],
-                    env={**os.environ, "TERM": "xterm-256color"},
+                    env=env,
                     dimensions=(rows, cols),
                 )
                 self._is_running = True
