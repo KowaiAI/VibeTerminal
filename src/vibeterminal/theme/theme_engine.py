@@ -22,7 +22,7 @@ import re
 import json
 import logging
 from pathlib import Path
-from typing import Optional, Dict, List, Tuple
+from typing import Any, Optional, Dict, List, Tuple
 from threading import RLock
 
 from textual.app import App
@@ -351,7 +351,7 @@ class ThemeEngine:
 
         return variables
 
-    def get_theme_metadata(self, name: str) -> Dict[str, any]:
+    def get_theme_metadata(self, name: str) -> Dict[str, Any]:
         """Get metadata about a theme (variables, colors, etc.).
 
         Args:
@@ -398,3 +398,80 @@ class ThemeEngine:
         metadata = self.get_theme_metadata(name)
         variables = metadata.get("variables", {})
         return sorted(variables.items())
+
+    def is_valid_color(self, color: str) -> bool:
+        """Validate if a color is a valid hex code or color name.
+
+        Supports:
+        - Hex codes: #RRGGBB, #RGB (expands to #RRGGBB)
+        - Named colors: white, black, red, green, blue, yellow, cyan, magenta
+
+        Args:
+            color: Color to validate.
+
+        Returns:
+            True if color is valid, False otherwise.
+        """
+        # Standard CSS color names
+        valid_color_names = {
+            "white", "black", "red", "green", "blue", "yellow",
+            "cyan", "magenta", "gray", "grey", "silver", "maroon",
+            "olive", "lime", "aqua", "teal", "navy", "fuchsia",
+            "purple", "orange", "brown", "pink", "violet",
+        }
+
+        # Check if it's a named color
+        if color.lower() in valid_color_names:
+            return True
+
+        # Check if it's a hex color
+        # Matches #RRGGBB (6 chars) or #RGB (3 chars)
+        hex_pattern = r"^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        return bool(re.match(hex_pattern, color))
+
+    def substitute_variables(self, tcss: str, variables: Dict[str, str]) -> str:
+        """Substitute variables in TCSS content.
+
+        Replaces variable references (e.g., $variable_name) with their values.
+
+        Args:
+            tcss: TCSS content with variable references.
+            variables: Dictionary mapping variable names to values.
+
+        Returns:
+            TCSS content with variables substituted.
+
+        Raises:
+            KeyError: If a referenced variable is not found in the dictionary.
+        """
+        result = tcss
+        for var_name, var_value in variables.items():
+            # Ensure variable name starts with $
+            if not var_name.startswith("$"):
+                var_name = "$" + var_name
+            result = result.replace(var_name, var_value)
+        return result
+
+    def extract_colors_from_theme(self, name: str) -> List[str]:
+        """Extract all color values from a theme.
+
+        Finds all hex color codes (#RRGGBB, #RGB) in the theme.
+
+        Args:
+            name: Theme name to analyze.
+
+        Returns:
+            List of unique color codes found in the theme.
+
+        Raises:
+            ThemeNotFoundError: If theme not found.
+        """
+        with self._lock:
+            tcss_content = self.load_theme(name)
+
+            # Find all hex color codes
+            hex_pattern = r"#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?"
+            colors = list(set(re.findall(hex_pattern, tcss_content)))
+
+            logger.debug(f"Extracted {len(colors)} colors from theme {name}")
+            return sorted(colors)

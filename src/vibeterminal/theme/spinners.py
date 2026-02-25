@@ -14,7 +14,7 @@ All spinners are non-blocking and update asynchronously.
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Literal, Optional
+from typing import Callable, Literal, Optional
 import asyncio
 import time
 
@@ -221,7 +221,7 @@ class LoadingSpinner:
 
 async def spinner_animation_loop(
     spinner: Spinner,
-    update_callback: callable,
+    update_callback: Callable,
     stop_event: asyncio.Event,
 ) -> None:
     """Run continuous spinner animation loop.

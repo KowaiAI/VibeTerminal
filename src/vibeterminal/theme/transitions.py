@@ -14,7 +14,7 @@ All transitions are non-blocking and async-safe.
 """
 
 import asyncio
-from typing import Optional, Literal
+from typing import Any, Optional, Literal
 
 from vibeterminal.theme.animations import (
     AnimationLevel,
@@ -80,7 +80,7 @@ def _get_animation_config() -> AnimationConfig:
 
 
 async def fade_in(
-    widget: any,
+    widget: Any,
     duration: Optional[float] = None,
 ) -> None:
     """Fade in a widget by increasing opacity.
@@ -141,7 +141,7 @@ async def fade_in(
 
 
 async def fade_out(
-    widget: any,
+    widget: Any,
     duration: Optional[float] = None,
 ) -> None:
     """Fade out a widget by decreasing opacity.
@@ -201,7 +201,7 @@ async def fade_out(
 
 
 async def slide_in(
-    widget: any,
+    widget: Any,
     direction: Literal["left", "right", "up", "down"] = "left",
     distance: int = 100,
     duration: Optional[float] = None,
@@ -294,7 +294,7 @@ async def slide_in(
 
 
 async def slide_out(
-    widget: any,
+    widget: Any,
     direction: Literal["left", "right", "up", "down"] = "left",
     distance: int = 100,
     duration: Optional[float] = None,
@@ -385,7 +385,7 @@ async def slide_out(
 
 
 async def bounce_in(
-    widget: any,
+    widget: Any,
     duration: Optional[float] = None,
 ) -> None:
     """Bounce a widget in with a bounce effect.
@@ -458,7 +458,7 @@ async def bounce_in(
 
 
 async def scale_in(
-    widget: any,
+    widget: Any,
     from_scale: float = 0.8,
     to_scale: float = 1.0,
     duration: Optional[float] = None,
