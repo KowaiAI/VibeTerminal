@@ -71,15 +71,15 @@ class VibeTerminalAppWithSettings(App):
         self.terminal_widget: Optional[TerminalWidget] = None
 
     def compose(self) -> ComposeResult:
-        """Compose the main UI."""
+        """Compose the main UI components."""
         yield Header(show_clock=True)
         self.terminal_widget = TerminalWidget()
         yield self.terminal_widget
         yield Footer()
 
     def on_mount(self) -> None:
-        """Initialize after UI is mounted."""
         # Load settings from disk
+        """Initialize UI after it is mounted."""
         self._load_settings()
 
         # Apply settings to UI
@@ -89,18 +89,14 @@ class VibeTerminalAppWithSettings(App):
         self.notify("Settings loaded. Press Ctrl+, to open settings.")
 
     def action_open_settings(self) -> None:
-        """Open the settings panel (Ctrl+,).
-
-        This action opens the settings screen in a modal/push mode.
-        When the user clicks "Back", they return to this app.
-        """
+        """Open the settings panel."""
         self.push_screen(SettingsPanel())
 
     def on_settings_changed(self, message: SettingsChanged) -> None:
         """Handle a SettingsChanged message from the settings panel.
-
+        
         Args:
-            message: The SettingsChanged message with key and values
+            message: The SettingsChanged message with key and values.
         """
         self.log(
             f"Setting changed: {message.key}",
@@ -120,11 +116,7 @@ class VibeTerminalAppWithSettings(App):
         self.notify(f"Setting updated: {message.key}")
 
     def _load_settings(self) -> None:
-        """Load settings from disk.
-
-        This is called on app startup. If no settings file exists,
-        defaults are used.
-        """
+        """Load settings from disk or use defaults if loading fails."""
         try:
             self.settings = self.settings_manager.load()
             self.log("Settings loaded successfully")
@@ -133,11 +125,7 @@ class VibeTerminalAppWithSettings(App):
             self.settings = self.settings_manager.get_defaults()
 
     def _save_settings(self) -> None:
-        """Save settings to disk.
-
-        This is called whenever a setting changes. Uses atomic writes
-        to prevent corruption.
-        """
+        """Save settings to disk and handle potential errors."""
         try:
             self.settings_manager.save()
             self.log("Settings saved successfully")
@@ -146,10 +134,7 @@ class VibeTerminalAppWithSettings(App):
             self.notify("Failed to save settings!")
 
     def _apply_all_settings(self) -> None:
-        """Apply all loaded settings to the UI.
-
-        Called on startup to ensure UI matches saved settings.
-        """
+        """Apply all loaded settings to the UI."""
         if not self.settings:
             return
 
@@ -168,13 +153,18 @@ class VibeTerminalAppWithSettings(App):
         self.log("All settings applied to UI")
 
     def _apply_setting(self, key: str, value: any) -> None:
+        # Route to appropriate handler
         """Apply a single setting change to the UI.
-
+        
+        This function routes the setting change to the appropriate handler  based on
+        the prefix of the provided key. It checks if the key  corresponds to UI,
+        terminal, AI, or developer settings and calls  the respective method to apply
+        the change.
+        
         Args:
             key: The setting key (e.g., "ui.emojis")
             value: The new value for the setting
         """
-        # Route to appropriate handler
         if key.startswith("ui."):
             self._apply_ui_setting(key, value)
 
@@ -208,7 +198,14 @@ class VibeTerminalAppWithSettings(App):
         self._apply_cursor_style(self.settings.ui.cursor_style)
 
     def _apply_ui_setting(self, key: str, value: any) -> None:
-        """Apply a single UI setting."""
+        """Apply a single UI setting.
+        
+        This method updates the user interface settings based on the provided key and
+        value. It handles various settings such as theme, font size, emojis,
+        animations, and cursor style. Each setting is processed by calling the
+        appropriate internal method or updating the relevant attribute, ensuring that
+        the UI reflects the changes immediately.
+        """
         if key == "ui.theme":
             self._apply_theme(value)
 
@@ -228,9 +225,9 @@ class VibeTerminalAppWithSettings(App):
 
     def _apply_theme(self, theme_name: str) -> None:
         """Apply a theme to the UI.
-
+        
         Args:
-            theme_name: The name of the theme (e.g., "dracula")
+            theme_name: The name of the theme (e.g., "dracula").
         """
         self.log(f"Applying theme: {theme_name}")
         # In a real app, this would load and apply a theme file
@@ -239,9 +236,9 @@ class VibeTerminalAppWithSettings(App):
 
     def _apply_font_size(self, size: int) -> None:
         """Apply font size to the terminal.
-
+        
         Args:
-            size: Font size in points
+            size: Font size in points.
         """
         self.log(f"Applying font size: {size}pt")
         if self.terminal_widget:
@@ -252,9 +249,9 @@ class VibeTerminalAppWithSettings(App):
 
     def _apply_cursor_style(self, style: str) -> None:
         """Apply cursor style to the terminal.
-
+        
         Args:
-            style: Cursor style ("block", "underline", or "bar")
+            style: Cursor style ("block", "underline", or "bar").
         """
         self.log(f"Applying cursor style: {style}")
         if self.terminal_widget:
@@ -264,7 +261,7 @@ class VibeTerminalAppWithSettings(App):
         self.notify(f"Cursor style changed to {style}")
 
     def _apply_terminal_settings(self) -> None:
-        """Apply all terminal settings."""
+        """Apply terminal settings based on the current configuration."""
         if not self.settings:
             return
 
@@ -295,7 +292,7 @@ class VibeTerminalAppWithSettings(App):
             self.notify("Copy-on-select toggled")
 
     def _apply_ai_settings(self) -> None:
-        """Apply all AI settings."""
+        """Apply all AI settings if available."""
         if not self.settings:
             return
 
@@ -305,14 +302,14 @@ class VibeTerminalAppWithSettings(App):
         # etc.
 
     def _apply_ai_setting(self, key: str, value: any) -> None:
-        """Apply a single AI setting."""
         # In a real app:
         # if key == "ai.backend":
         #     self.ai_engine.switch_backend(value)
+        """Apply a single AI setting."""
         pass
 
     def _apply_developer_settings(self) -> None:
-        """Apply all developer settings."""
+        """Apply developer settings based on the current configuration."""
         if not self.settings:
             return
 
@@ -325,7 +322,14 @@ class VibeTerminalAppWithSettings(App):
             self.log("Performance metrics enabled")
 
     def _apply_developer_setting(self, key: str, value: any) -> None:
-        """Apply a single developer setting."""
+        """Apply a single developer setting.
+        
+        This function modifies developer settings based on the provided key and value.
+        It handles three specific settings: "developer.debug_mode", which toggles debug
+        logging; "developer.show_perf_metrics", which controls the visibility of
+        performance  metrics; and "developer.log_level", which sets the logging level.
+        The function logs  the changes made to each setting accordingly.
+        """
         if key == "developer.debug_mode":
             if value:
                 self.log("Debug mode enabled")
