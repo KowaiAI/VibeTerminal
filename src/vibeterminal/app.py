@@ -93,16 +93,16 @@ class VibeTerminalApp(App):
         yield self.terminal_widget
 
     def on_mount(self) -> None:
-        """Initialize after UI is mounted.
-
-        This is called after compose() and all widgets are mounted.
-        Handles:
-        - Settings loading (Phase 7)
-        - PTY startup
-        - Reader worker initialization
-        - Settings message subscription
-        """
         # Load settings from disk
+        """Initialize after UI is mounted.
+        
+        This method is called after compose() and all widgets are mounted.  It handles
+        loading settings from disk, initializing the PTY, and  starting the reader
+        worker. If the settings file is not found,  default settings are used. The
+        terminal dimensions are determined  based on the widget size, and the user's
+        preferred shell is detected  to start the PTY manager. Any errors during these
+        processes are logged  and notified to the user.
+        """
         try:
             self.settings.load()
         except FileNotFoundError:
@@ -155,9 +155,12 @@ class VibeTerminalApp(App):
 
     def on_resize(self) -> None:
         """Handle terminal resize events.
-
-        Updates both PTY and terminal widget dimensions when window is resized.
-        Uses ResizeTracker to validate dimensions and prevent common errors.
+        
+        Updates both PTY and terminal widget dimensions when the window is resized.  It
+        retrieves the new dimensions from the terminal widget and validates them  using
+        the ResizeTracker. If the dimensions are invalid, fallback dimensions  are
+        used. The function also handles exceptions by logging errors and notifying  the
+        user without crashing the application.
         """
         if not self.terminal_widget or not self.pty_manager.is_running:
             return
@@ -247,14 +250,7 @@ class VibeTerminalApp(App):
             logger.debug(f"Animation level changed to: {message.new_value}")
 
     def on_data_received(self, message: DataReceived) -> None:
-        """Handle DataReceived message from PTY reader worker.
-
-        This is called when the reader worker posts data. We process it
-        in the terminal widget for rendering.
-
-        Args:
-            message: DataReceived message containing PTY output.
-        """
+        """Handle DataReceived message from PTY reader worker."""
         if self.terminal_widget:
             self.terminal_widget.process_output(message.data)
 
@@ -288,7 +284,7 @@ class VibeTerminalApp(App):
 
     def _apply_theme(self, theme_name: str) -> None:
         """Apply a theme by name to the application.
-
+        
         Args:
             theme_name: Name of the theme to apply.
         """
@@ -304,14 +300,17 @@ class VibeTerminalApp(App):
             logger.error(f"Failed to apply theme {theme_name}: {e}", exc_info=True)
 
     def on_key(self, event) -> None:
-        """Forward keyboard input to PTY.
-
-        All keys except Ctrl+C (handled via binding) are forwarded to the shell.
-        This allows normal shell interaction. Input is validated before sending.
-
+        """def on_key(self, event) -> None:
+        Forward keyboard input to PTY.  This function processes keyboard input events
+        and forwards the corresponding characters or special key sequences to the PTY
+        manager for shell interaction. It first checks if the PTY manager is running,
+        then sanitizes the input  character if present. For special keys without a
+        character representation,  it maps them to terminal escape sequences before
+        sending them to the PTY.  Any errors encountered during this process are logged
+        for debugging purposes.
+        
         Args:
-            event: Textual KeyPress event.
-        """
+            event: Textual KeyPress event."""
         if not self.pty_manager.is_running:
             return
 
@@ -356,13 +355,9 @@ class VibeTerminalApp(App):
             )
 
     def action_open_settings(self) -> None:
-        """Open settings panel.
-
-        Ctrl+, (comma) triggers this action to open the settings UI.
-        Settings changes apply immediately without app restart.
-        """
         # Settings UI will be implemented in Phase 7 complete
         # For now, show a notification that settings are not yet implemented
+        """Open the settings panel notification."""
         self.notify(
             "Settings panel not yet implemented. Use settings.json to configure.",
             severity="information",
@@ -370,11 +365,7 @@ class VibeTerminalApp(App):
         )
 
     def action_exit_prompt(self) -> None:
-        """Confirm exit before closing.
-
-        Ctrl+C triggers this action which shows a confirmation dialog
-        before exiting. This prevents accidental terminal closure.
-        """
+        """Confirm exit before closing."""
         if self._exit_confirmed:
             # Already confirmed, proceed with exit
             self.exit()
@@ -389,6 +380,7 @@ class VibeTerminalApp(App):
 
             # Reset confirmation flag after 2 seconds
             async def reset_confirmation() -> None:
+                """Reset the confirmation flag after a delay."""
                 await asyncio.sleep(2.0)
                 self._exit_confirmed = False
 
@@ -402,12 +394,8 @@ class VibeTerminalApp(App):
         self._cleanup_pty()
 
     def _cleanup_pty(self) -> None:
-        """Cleanup PTY and reader worker.
-
-        Stops the PTY process. The Textual worker system will automatically
-        clean up worker threads when they're done or the app exits.
-        """
         # Stop PTY process
+        """Stop the PTY process and handle any exceptions."""
         try:
             self.pty_manager.stop()
         except Exception as e:
